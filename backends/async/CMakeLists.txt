@@ -1,0 +1,3 @@
+add_library(werewolf_async_backend STATIC async_communication.cpp)
+target_link_libraries(werewolf_async_backend PUBLIC werewolf_core werewolf_pipe_backend)
+target_include_directories(werewolf_async_backend PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

@@ -19,6 +19,10 @@ class PipeFifoHelper {
   bool open_pipes(int num_slots);
   void close_pipes();
 
+  int get_p2s_fd(int slot) const { return p2s_fd_[slot]; }
+  int get_s2p_fd(int slot) const { return s2p_fd_[slot]; }
+  int get_num_slots() const { return num_slots_; }
+
   bool write_s2p(int slot, const std::string& msg);
   std::optional<std::string> read_s2p(int slot);
 
