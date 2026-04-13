@@ -16,7 +16,7 @@
 namespace werewolf {
 
 // Async server-side backend.
-// A Reader thread uses poll() to watch all player-to-server FDs and pushes
+// A Reader thread uses epoll() to watch all player-to-server FDs and pushes
 // complete messages into per-slot inbound queues.  A Writer thread drains
 // per-slot outbound queues and writes to server-to-player FDs.
 // recv(slot) and send(slot,msg) are non-blocking queue operations.
@@ -35,6 +35,7 @@ class AsyncServerCommunication : public IServerCommunication {
  private:
   PipeFifoHelper helper_;
   std::atomic<bool> alive_{false};
+  int wakeup_fd_ = -1;  // eventfd used to unblock ReaderLoop on shutdown
 
   // per-slot inbound: reader thread → game
   std::vector<std::queue<std::string>> inbound_;
@@ -70,6 +71,7 @@ class AsyncClientCommunication : public IClientCommunication {
   int player_id_ = -1;
   PipeFifoHelper helper_;
   std::atomic<bool> alive_{false};
+  int wakeup_fd_ = -1;  // eventfd used to unblock ReaderLoop on shutdown
 
   std::queue<std::string> inbound_;
   std::mutex inbound_mu_;

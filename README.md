@@ -4,7 +4,7 @@ Terminal-based implementation of the Werewolf party game with pluggable communic
 ## Project structures
 - include/: public API.
 - src/: private implementation.
-- backends/: communication libraries.
+- backends/async: async_io communication.
 - apps/: applications that uses the APIs.
 
 ## Requirements & packages
